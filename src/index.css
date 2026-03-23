@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-bg: #0B0B0F;
+  --color-brand-accent: #7B3FE4;
+  --font-sora: "Sora", sans-serif;
+  --font-inter: "Inter", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-brand-bg text-white font-inter antialiased;
+    scroll-behavior: smooth;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-sora;
+  }
+}
+
+.glass-card {
+  @apply bg-white/[0.03] border border-white/10 backdrop-blur-xl;
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px rgba(123, 63, 228, 0.3);
+}
+
+.glow-purple:hover {
+  box-shadow: 0 0 35px rgba(123, 63, 228, 0.5);
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-brand-bg;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/10 rounded-full hover:bg-white/20 transition-colors;
+}
